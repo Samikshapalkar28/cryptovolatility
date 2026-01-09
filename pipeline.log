@@ -1,0 +1,61 @@
+2026-01-09 14:34:12,880 - INFO - Pipeline execution started.
+2026-01-09 14:34:12,880 - INFO - Loading data from data/dataset.csv...
+2026-01-09 14:34:13,004 - INFO - Data loaded successfully. Shape: (72946, 10)
+2026-01-09 14:34:13,004 - INFO - Starting data cleaning...
+2026-01-09 14:34:13,033 - INFO - Cleaning complete. Rows dropped: 0
+2026-01-09 14:34:13,034 - INFO - Starting Feature Engineering...
+C:\Users\Lenovo\Downloads\cryptovolatility\steps\data_preprocessing.py:43: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  df = df.groupby('crypto_name', group_keys=False).apply(calculate_features)
+2026-01-09 14:34:13,323 - INFO - Fitting and saving scaler...
+2026-01-09 14:34:13,353 - INFO - Scaler Saved:models/scaler.pkl
+2026-01-09 14:34:13,353 - INFO - Preprocessing complete. Final shape: (69850, 19)
+2026-01-09 14:34:14,639 - INFO - Step 4: Training Baseline Model...
+2026-01-09 14:34:14,920 - INFO - Training with DEFAULT parameters...
+2026-01-09 14:34:20,200 - INFO - Model saved to models\crypto_vol_model.pkl
+
+========================================
+   BASELINE MODEL PERFORMANCE
+========================================
+RMSE      : 0.01306
+MAE       : 0.00626
+R2        : 0.90589
+========================================
+
+2026-01-09 14:34:20,204 - INFO - Step 6: Tuning Hyperparameters...
+2026-01-09 14:34:20,513 - INFO - Starting Optuna Hyperparameter Tuning...
+[I 2026-01-09 14:34:20,514] A new study created in memory with name: no-name-ed66e5c0-bf00-4c09-865f-8f7569f8460b
+[I 2026-01-09 14:34:44,049] Trial 0 finished with value: -0.001143996517180937 and parameters: {'n_estimators': 165, 'max_depth': 17, 'min_samples_split': 13, 'min_samples_leaf': 4}. Best is trial 0 with value: -0.001143996517180937.
+[I 2026-01-09 14:35:17,921] Trial 1 finished with value: -0.001132605602632978 and parameters: {'n_estimators': 278, 'max_depth': 11, 'min_samples_split': 10, 'min_samples_leaf': 3}. Best is trial 1 with value: -0.001132605602632978.
+[I 2026-01-09 14:35:31,627] Trial 2 finished with value: -0.0013647971011791738 and parameters: {'n_estimators': 296, 'max_depth': 3, 'min_samples_split': 12, 'min_samples_leaf': 7}. Best is trial 1 with value: -0.001132605602632978.
+[I 2026-01-09 14:36:02,078] Trial 3 finished with value: -0.0011320599845399575 and parameters: {'n_estimators': 283, 'max_depth': 9, 'min_samples_split': 8, 'min_samples_leaf': 3}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:36:39,980] Trial 4 finished with value: -0.0011386001556769338 and parameters: {'n_estimators': 251, 'max_depth': 17, 'min_samples_split': 8, 'min_samples_leaf': 4}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:12,064] Trial 5 finished with value: -0.0011378449359318364 and parameters: {'n_estimators': 224, 'max_depth': 13, 'min_samples_split': 10, 'min_samples_leaf': 3}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:16,400] Trial 6 finished with value: -0.0011734492833786983 and parameters: {'n_estimators': 64, 'max_depth': 4, 'min_samples_split': 2, 'min_samples_leaf': 4}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:25,449] Trial 7 finished with value: -0.0013638509533763418 and parameters: {'n_estimators': 201, 'max_depth': 3, 'min_samples_split': 4, 'min_samples_leaf': 7}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:36,629] Trial 8 finished with value: -0.0011642842907070943 and parameters: {'n_estimators': 181, 'max_depth': 4, 'min_samples_split': 15, 'min_samples_leaf': 2}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:44,829] Trial 9 finished with value: -0.0011595260270887717 and parameters: {'n_estimators': 85, 'max_depth': 8, 'min_samples_split': 2, 'min_samples_leaf': 6}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:37:59,779] Trial 10 finished with value: -0.001217213647316744 and parameters: {'n_estimators': 151, 'max_depth': 9, 'min_samples_split': 6, 'min_samples_leaf': 1}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:38:38,151] Trial 11 finished with value: -0.0011404093573189557 and parameters: {'n_estimators': 299, 'max_depth': 12, 'min_samples_split': 8, 'min_samples_leaf': 2}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:39:03,318] Trial 12 finished with value: -0.0011451757473916319 and parameters: {'n_estimators': 256, 'max_depth': 9, 'min_samples_split': 10, 'min_samples_leaf': 5}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:39:42,850] Trial 13 finished with value: -0.001148520106276137 and parameters: {'n_estimators': 265, 'max_depth': 13, 'min_samples_split': 6, 'min_samples_leaf': 2}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:39:55,893] Trial 14 finished with value: -0.0011370246825553006 and parameters: {'n_estimators': 112, 'max_depth': 7, 'min_samples_split': 11, 'min_samples_leaf': 3}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:40:29,849] Trial 15 finished with value: -0.0012273296361309638 and parameters: {'n_estimators': 221, 'max_depth': 15, 'min_samples_split': 7, 'min_samples_leaf': 1}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:41:02,396] Trial 16 finished with value: -0.001148986904927432 and parameters: {'n_estimators': 272, 'max_depth': 10, 'min_samples_split': 14, 'min_samples_leaf': 5}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:41:40,219] Trial 17 finished with value: -0.001139538738723039 and parameters: {'n_estimators': 232, 'max_depth': 20, 'min_samples_split': 10, 'min_samples_leaf': 3}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:41:49,517] Trial 18 finished with value: -0.0011565723029522874 and parameters: {'n_estimators': 129, 'max_depth': 6, 'min_samples_split': 5, 'min_samples_leaf': 6}. Best is trial 3 with value: -0.0011320599845399575.
+[I 2026-01-09 14:42:20,825] Trial 19 finished with value: -0.0011801131427624642 and parameters: {'n_estimators': 281, 'max_depth': 11, 'min_samples_split': 9, 'min_samples_leaf': 8}. Best is trial 3 with value: -0.0011320599845399575.
+2026-01-09 14:42:20,826 - INFO - Best params: {'n_estimators': 283, 'max_depth': 9, 'min_samples_split': 8, 'min_samples_leaf': 3}
+Optimal Parameters Found: {'n_estimators': 283, 'max_depth': 9, 'min_samples_split': 8, 'min_samples_leaf': 3}
+2026-01-09 14:42:20,827 - INFO - Step 7: Retraining with Best Parameters...
+2026-01-09 14:42:21,206 - INFO - Training with optimized parameters: {'n_estimators': 283, 'max_depth': 9, 'min_samples_split': 8, 'min_samples_leaf': 3}
+2026-01-09 14:42:37,791 - INFO - Model saved to models\crypto_vol_model.pkl
+
+========================================
+   OPTIMIZED MODEL PERFORMANCE
+========================================
+RMSE      : 0.01297
+MAE       : 0.00617
+R2        : 0.90728
+========================================
+
+2026-01-09 14:42:37,796 - INFO - Pipeline finished successfully.

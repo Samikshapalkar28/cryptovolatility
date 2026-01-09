@@ -1,0 +1,17 @@
+numpy 
+pandas
+matplotlib
+seaborn
+plotly
+
+
+scikit-learn
+
+
+streamlit
+
+optuna
+joblib
+
+
+nbformat
